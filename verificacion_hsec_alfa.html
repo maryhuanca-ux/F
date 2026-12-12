@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Verificación de certificado | HSEC</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;background:#f5f6f7;color:#333;font-family:Arial,Helvetica,sans-serif}
+  .page{max-width:940px;min-height:100vh;margin:0 auto;background:#fff;padding:42px 7.5% 56px;box-shadow:0 0 24px #0000000a}
+  .logo{display:flex;align-items:flex-end;font-size:clamp(48px,8vw,84px);font-weight:800;letter-spacing:-5px;line-height:.9;color:#777;width:max-content;position:relative;padding-bottom:17px;margin-bottom:58px}
+  .logo .h{color:#f52e3a}.logo:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:9px;background:linear-gradient(to right,#777 0 24%,#f52e3a 24% 100%)}
+  .intro{font-size:16px;letter-spacing:.2px;margin:0 0 24px 2px}.code{font-size:25px;color:#ed303b;font-weight:600;letter-spacing:.5px;margin:0 0 38px 2px}
+  .details{display:grid;grid-template-columns:1fr 1fr;column-gap:58px;row-gap:48px;max-width:700px}
+  .field .label{font-size:14px;color:#777;margin-bottom:12px;letter-spacing:.3px}.field .value{font-size:18px;color:#555;line-height:1.35}
+  .duration{display:inline-flex;align-items:center;gap:5px;background:#fafafa;border-radius:22px;padding:8px 17px;color:#777;font-size:16px;box-shadow:0 4px 15px #00000008}
+  .clock{font-size:16px;color:#666}
+  .bottom{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:60px;max-width:700px}
+  .qr-panel{border:1px solid #eee;border-radius:12px;padding:18px;text-align:center;width:190px;background:#fff}
+  #qrcode{display:flex;justify-content:center;min-height:128px;align-items:center}#qrcode img,#qrcode canvas{max-width:128px;height:auto!important}
+  .qr-panel p{font-size:12px;color:#777;margin:10px 0 0}
+  .actions{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:7px;padding:11px 16px;background:#ed303b;color:white;font-size:14px;cursor:pointer}.btn.secondary{background:#666}
+  .notice{font-size:11px;color:#999;margin-top:34px;border-top:1px solid #eee;padding-top:14px}
+  @media(max-width:600px){.page{padding:28px 22px}.logo{margin-bottom:42px}.details{column-gap:20px;row-gap:34px}.field .value{font-size:16px}.bottom{align-items:flex-start;flex-direction:column}.qr-panel{width:100%;max-width:210px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="logo" aria-label="HSEC"><span class="h">H</span><span>SEC</span></div>
+  <p class="intro">Hsec da conformidad de la validez del certificado con el código:</p>
+  <p class="code" id="codigo">3e26a13e2026</p>
+
+  <section class="details" aria-label="Datos del certificado">
+    <div class="field"><div class="label">ALUMNO</div><div class="value">PERCY MANUEL VASQUEZ LINO</div></div>
+    <div class="field"><div class="label">DNI</div><div class="value">06777905</div></div>
+    <div class="field"><div class="label">CURSO / PROGRAMA</div><div class="value">TRABAJOS EN ALTURA - NIVEL 1</div></div>
+    <div class="field"><div class="label">DURACIÓN</div><div class="value"><span class="duration"><span class="clock">◷</span> 8 horas</span></div></div>
+    <div class="field"><div class="label">FECHA DE EMISIÓN</div><div class="value">25 DE NOVIEMBRE DEL 2026</div></div>
+    <div class="field"><div class="label">FECHA DE CAPACITACIÓN INICIO</div><div class="value">25 DE NOVIEMBRE DEL 2026</div></div>
+  </section>
+
+  <div class="bottom">
+    <div>
+      <div class="label" style="font-size:14px;color:#777">VERIFICACIÓN DEL CERTIFICADO</div>
+      <div style="font-size:14px;color:#666;margin-top:10px;line-height:1.5">Escanea el código QR para acceder a esta ficha de verificación.</div>
+      <div class="actions"><button class="btn" onclick="generarQR()">Generar QR</button><button class="btn secondary" onclick="window.print()">Imprimir página</button></div>
+    </div>
+    <div class="qr-panel"><div id="qrcode"><span style="font-size:12px;color:#999">Presiona “Generar QR”</span></div><p>Consulta de certificado</p></div>
+  </div>
+  <p class="notice">DEMOSTRACIÓN ACADÉMICA. Esta página es una recreación visual y no acredita ni confirma la validez de un certificado real.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+function generarQR(){
+  const codigo=document.getElementById('codigo').textContent.trim();
+  let destino;
+  if(location.protocol==='file:'){
+    destino='https://tusitio.com/verificar.html?codigo='+encodeURIComponent(codigo);
+    alert('QR de demostración creado. Para que abra esta página desde otro teléfono, publica primero el archivo en un hosting y reemplaza tusitio.com por tu dirección web.');
+  } else {
+    const url=new URL(location.href); url.search=''; url.hash=''; url.searchParams.set('codigo',codigo); destino=url.toString();
+  }
+  const contenedor=document.getElementById('qrcode'); contenedor.innerHTML='';
+  if(typeof QRCode==='undefined'){contenedor.textContent='No se pudo cargar el generador QR. Verifica tu conexión a Internet.';return;}
+  new QRCode(contenedor,{text:destino,width:128,height:128,colorDark:'#222222',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+}
+</script>
+</body>
+</html>
